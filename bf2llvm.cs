@@ -2,17 +2,30 @@ using System.Text;
 
 string inputFilename = "in.bf";
 string outputFilename = "out.ll";
-if (args[0] == "-o")
+if (0 < args.Length)
 {
-    outputFilename = args[1];
-    inputFilename = args[2];
-}
-else
-{
-    inputFilename = args[0];
-    if (args[1] == "-o")
+    if (args[0] == "-o")
     {
-        outputFilename = args[2];
+        if (args.Length <= 1)
+        {
+            Console.Error.WriteLine("You must give outputFilename after \"-o\".");
+            Environment.Exit(12);
+        }
+        outputFilename = args[1];
+        if (2 < args.Length) inputFilename = args[2];
+    }
+    else
+    {
+        inputFilename = args[0];
+        if (1 < args.Length && args[1] == "-o")
+        {
+            if (args.Length <= 2)
+            {
+                Console.Error.WriteLine("You must give outputFilename after \"-o\".");
+                Environment.Exit(25);
+            }
+            outputFilename = args[2];
+        }
     }
 }
 
